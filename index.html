@@ -1,0 +1,685 @@
+<title>New Year Wishlist</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+
+<style>
+/* Layout: Centered card with glassmorphic cards, floating snowflakes */
+:root {
+  --bg: #0a0a0f;
+  --bg-gradient: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%);
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: rgba(0, 0, 0, 0.3);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --accent: #60a5fa;
+  --accent-glow: rgba(96, 165, 250, 0.4);
+  --success: #34d399;
+
+  --font-display: 'Montserrat', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  color-scheme: dark;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 2rem;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Video background */
+.video-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.video-background video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  filter: blur(3px) brightness(0.6);
+}
+
+.video-background::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, rgba(10, 10, 15, 0.3) 0%, rgba(10, 10, 15, 0.8) 100%);
+  pointer-events: none;
+}
+
+
+/* Floating snowflakes background */
+.particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  opacity: 0.6;
+}
+
+.snowflake {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1em;
+  user-select: none;
+  pointer-events: none;
+  animation: snowfall linear infinite;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+  transition: transform 0.3s ease-out;
+  will-change: transform;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Main container */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Progress stats */
+.progress-stats {
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.stat-item {
+  text-align: center;
+  flex: 1;
+  min-width: 100px;
+}
+
+.stat-number {
+  font-size: 2rem;
+  font-weight: 800;
+  font-family: var(--font-display);
+  background: linear-gradient(135deg, var(--accent) 0%, #818cf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.25rem;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.progress-bar-container {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--glass-border);
+}
+
+.progress-bar-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--success) 100%);
+  border-radius: 999px;
+  transition: width 0.6s ease;
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* Header */
+header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-wrap: balance;
+}
+
+.username {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+/* Social links */
+.social-links {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.social-link {
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.social-link:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--accent-glow);
+}
+
+.social-link svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.social-link.telegram {
+  background: rgba(42, 171, 238, 0.15);
+}
+
+.social-link.telegram:hover {
+  border-color: #2aabee;
+  box-shadow: 0 8px 24px rgba(42, 171, 238, 0.4), 0 0 0 1px rgba(42, 171, 238, 0.4);
+}
+
+.social-link.steam {
+  background: rgba(102, 192, 244, 0.15);
+}
+
+.social-link.steam:hover {
+  border-color: #66c0f4;
+  box-shadow: 0 8px 24px rgba(102, 192, 244, 0.4), 0 0 0 1px rgba(102, 192, 244, 0.4);
+}
+
+/* Wishlist items */
+.wishlist {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.wishlist-item {
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  animation: slideIn 0.4s ease forwards;
+  opacity: 0;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wishlist-item:hover {
+  transform: translateX(8px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--accent-glow);
+}
+
+.wishlist-item.checked {
+  opacity: 0.6;
+}
+
+.wishlist-item.checked .item-text {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+}
+
+.wishlist-item.checked .status-badge {
+  background: var(--success);
+  color: white;
+}
+
+/* Status badge */
+.status-badge {
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #ef4444;
+  padding: 0.375rem 0.875rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+/* Checkbox */
+.checkbox {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border: 2px solid var(--glass-border);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  background: rgba(255, 255, 255, 0.03);
+  pointer-events: none;
+}
+
+.wishlist-item.checked .checkbox {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.checkbox svg {
+  width: 14px;
+  height: 14px;
+  stroke: white;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.wishlist-item.checked .checkbox svg {
+  opacity: 1;
+}
+
+/* Item content */
+.item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-text {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  word-break: break-word;
+  transition: all 0.3s ease;
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--text-secondary);
+}
+
+.empty-state svg {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1rem;
+  opacity: 0.5;
+}
+
+.empty-state p {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.empty-state small {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .wishlist-item {
+    padding: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+
+<div class="video-background">
+  <video autoplay loop muted playsinline>
+    <source src="video_74ecc80319be.mp4" type="video/mp4">
+  </video>
+</div>
+
+<div class="particles" id="particles"></div>
+
+<div class="container">
+  <header>
+    <h1>✨ New Year Wishlist ✨</h1>
+    <div class="username">@selfmelo</div>
+    <p class="subtitle">Мои желания на Новый Год 2027</p>
+
+    <div class="social-links">
+      <a href="https://t.me/selfmelo" target="_blank" rel="noopener noreferrer" class="social-link telegram">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+        </svg>
+        Telegram
+      </a>
+
+      <a href="https://steamcommunity.com/id/selfmelo/" target="_blank" rel="noopener noreferrer" class="social-link steam">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2a10 10 0 00-10 9.34l5.38 2.21a2.31 2.31 0 011.3-.4c.44 0 .86.13 1.22.36l2.37-3.44v-.06c0-1.93 1.56-3.5 3.5-3.5s3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5h-.08l-3.37 2.42c0 .05 0 .09.01.14 0 1.27-1.03 2.3-2.3 2.3s-2.3-1.03-2.3-2.3l-3.84-1.58A10 10 0 1012 2zm3.5 5.52c-1.29 0-2.33 1.04-2.33 2.33s1.04 2.33 2.33 2.33 2.33-1.04 2.33-2.33-1.05-2.33-2.33-2.33zm-7.3 9.75l-.85-.35c.15.27.37.5.65.65.61.31 1.33.11 1.64-.5.15-.29.19-.62.11-.93s-.29-.58-.58-.73a1.17 1.17 0 00-.97-.14z"/>
+        </svg>
+        Steam
+      </a>
+    </div>
+  </header>
+
+  <div class="progress-stats">
+    <div class="stat-item">
+      <div class="stat-number" id="totalCount">0</div>
+      <div class="stat-label">Всего желаний</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" id="completedCount">0</div>
+      <div class="stat-label">Выполнено</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" id="pendingCount">0</div>
+      <div class="stat-label">Осталось</div>
+    </div>
+    <div class="progress-bar-container">
+      <div class="progress-bar-label">
+        <span>Прогресс выполнения</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-bar-fill" id="progressFill" style="width: 0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wishlist" id="wishlist">
+    <!-- Items will be loaded from wishes.json -->
+  </div>
+</div>
+
+<script>
+// Wishes data - update this array when you change wishes.json
+let wishes = [
+  {
+    "id": 1,
+    "text": "Atomic Heart - Ultimate Edition",
+    "checked": false
+  },
+  {
+    "id": 2,
+    "text": "Компьютерное кресло ARDOR GAMING Chaos Guard 400M черный",
+    "checked": false
+  },
+  {
+    "id": 3,
+    "text": "Клавиатура ARDOR GAMING Blade PRO",
+    "checked": false
+  },
+  {
+    "id": 4,
+    "text": "Коврик ARDOR GAMING GM-XXL Asia Dragon Black and White (2XL)",
+    "checked": false
+  },
+  {
+    "id": 5,
+    "text": "Мышь ARDOR GAMING Essence черный",
+    "checked": false
+  }
+];
+
+function loadWishes() {
+  renderWishes();
+  updateStats();
+}
+
+// Update statistics
+function updateStats() {
+  const total = wishes.length;
+  const completed = wishes.filter(w => w.checked).length;
+  const pending = total - completed;
+  const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+  document.getElementById('totalCount').textContent = total;
+  document.getElementById('completedCount').textContent = completed;
+  document.getElementById('pendingCount').textContent = pending;
+  document.getElementById('progressPercent').textContent = percent + '%';
+  document.getElementById('progressFill').style.width = percent + '%';
+}
+
+// Render wishes (read-only for public)
+function renderWishes() {
+  const container = document.getElementById('wishlist');
+
+  if (wishes.length === 0) {
+    showEmptyState();
+    return;
+  }
+
+  container.innerHTML = wishes.map((wish, index) => `
+    <div class="wishlist-item ${wish.checked ? 'checked' : ''}" style="animation-delay: ${index * 0.05}s">
+      <div class="checkbox">
+        <svg viewBox="0 0 24 24">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <div class="item-content">
+        <div class="item-text">${escapeHtml(wish.text)}</div>
+      </div>
+      <span class="status-badge">${wish.checked ? '✓ Выполнено' : '⏳ Ожидает'}</span>
+    </div>
+  `).join('');
+}
+
+// Show empty state
+function showEmptyState() {
+  const container = document.getElementById('wishlist');
+  container.innerHTML = `
+    <div class="empty-state">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <p>Список желаний пуст</p>
+      <small>Скоро здесь появятся желания!</small>
+    </div>
+  `;
+}
+
+// Escape HTML
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+let mouseX = 0;
+let mouseY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+// Generate snowflakes that react to cursor
+const snowflakes = [];
+const snowflakeChars = ['❄', '❅', '❆', '✻', '✼', '❉'];
+
+function createSnowflakes() {
+  const container = document.getElementById('particles');
+  const snowflakeCount = 50;
+
+  for (let i = 0; i < snowflakeCount; i++) {
+    const snowflake = document.createElement('div');
+    snowflake.className = 'snowflake';
+    snowflake.textContent = snowflakeChars[Math.floor(Math.random() * snowflakeChars.length)];
+
+    const size = Math.random() * 1.5 + 0.5;
+    const x = Math.random() * 100;
+    const duration = Math.random() * 15 + 10;
+    const delay = Math.random() * -20;
+
+    snowflake.style.left = x + '%';
+    snowflake.style.fontSize = size + 'em';
+    snowflake.style.animationDuration = duration + 's';
+    snowflake.style.animationDelay = delay + 's';
+
+    container.appendChild(snowflake);
+    snowflakes.push({
+      element: snowflake,
+      baseX: x,
+      currentX: 0,
+      currentY: 0
+    });
+  }
+}
+
+// Make snowflakes react to cursor movement
+function updateSnowflakePositions() {
+  snowflakes.forEach(flake => {
+    const rect = flake.element.getBoundingClientRect();
+    const flakeX = rect.left + rect.width / 2;
+    const flakeY = rect.top + rect.height / 2;
+
+    const dx = mouseX - flakeX;
+    const dy = mouseY - flakeY;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+    const maxDistance = 150;
+
+    if (distance < maxDistance) {
+      const force = (maxDistance - distance) / maxDistance;
+      const angle = Math.atan2(dy, dx);
+
+      flake.currentX = -Math.cos(angle) * force * 50;
+      flake.currentY = -Math.sin(angle) * force * 50;
+
+      flake.element.style.transform = `translate(${flake.currentX}px, ${flake.currentY}px) rotate(${force * 180}deg)`;
+    } else {
+      flake.currentX *= 0.95;
+      flake.currentY *= 0.95;
+
+      if (Math.abs(flake.currentX) > 0.1 || Math.abs(flake.currentY) > 0.1) {
+        flake.element.style.transform = `translate(${flake.currentX}px, ${flake.currentY}px)`;
+      } else {
+        flake.element.style.transform = '';
+      }
+    }
+  });
+
+  requestAnimationFrame(updateSnowflakePositions);
+}
+
+// Initialize
+loadWishes();
+createSnowflakes();
+updateSnowflakePositions();
+</script>
